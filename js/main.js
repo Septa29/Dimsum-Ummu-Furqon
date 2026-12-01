@@ -5,6 +5,11 @@ import {
     cartRender
 } from "./menu.js";
 
+import{
+    renderKitchenStatus,
+    renderDayStatus
+} from "./kitchen.js"
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // Menu
@@ -63,5 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         cartRender(cartSummary, cartBadges);
     });
+
+    // kitchen
+    const bagdeEl = document.getElementById('kitchenstatuspill');
+    renderDayStatus()
+    renderKitchenStatus(bagdeEl)
+    
 
 });
