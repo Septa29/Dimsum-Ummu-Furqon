@@ -1,23 +1,25 @@
-const OPEN_HOUR = 10;
-const CLOSE_HOUR = 21;
+const OPEN_HOUR = 10 * 60;
+const CLOSE_HOUR = 21 * 60;
 
 export function isKitchenOpen(now = new Date ()){
     const hours = now.getHours();
-    return hours >= OPEN_HOUR && hours <= CLOSE_HOUR;
+    const currentTime =hours * 60 + now.getMinutes()
+    return currentTime >= OPEN_HOUR && currentTime <= CLOSE_HOUR;
 }
 
 export function renderKitchenStatus(badgeEL, now = new Date()){
     if(!badgeEL) return;
 
     const open = isKitchenOpen(now);
+
     if(!open) {
-        badgeEL.innerHTML = `<span class="status-dot isClose"></span>
-              <span id="kitchenStatusText">Tutup • Buka Pukul ${OPEN_HOUR}:00</span>`;
+        badgeEL.innerHTML = `<span class="status-dot isClosed"></span>
+              <span id="kitchenStatusText">Tutup • Buka Pukul ${OPEN_HOUR / 60}:00</span>`;
         return;
     }
 
     badgeEL.innerHTML = `<span class="status-dot isOpen"></span>
-              <span id="kitchenStatusText">Buka • Tutup Pukul ${CLOSE_HOUR}:00</span>`
+              <span id="kitchenStatusText">Buka • Tutup Pukul ${CLOSE_HOUR /60}:00</span>`
 }
 
 export function renderDayStatus(tableEl = document.querySelectorAll('.hours-table tr[data-day]'), now = new Date()){
