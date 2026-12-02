@@ -2,7 +2,8 @@ import {
     renderMenu,
     setCategory,
     adjustQuantity,
-    cartRender
+    cartRender,
+    deleteCart
 } from "./menu.js";
 
 import{
@@ -28,8 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
         'cart-badges'
     );
 
+    const sumEl = document.querySelector('[data-summary-list]');
+
+    const actBtn = document.getElementById('clearOrderBtn');
+
     // Initial cart render
-    cartRender(cartSummary, cartBadges);
+    cartRender(cartSummary, cartBadges, sumEl);
 
     // Filter menu
     document.querySelectorAll('[data-filter-menu]')
@@ -66,8 +71,16 @@ document.addEventListener('DOMContentLoaded', () => {
             menuContainer
         );
 
-        cartRender(cartSummary, cartBadges);
+        cartRender(cartSummary, cartBadges, sumEl);
     });
+
+    // delete cart
+    sumEl?.addEventListener('click', (event) => {
+        const btn = event.target.closest('#clearOrderBtn')
+        if(!btn) return;
+
+        deleteCart(menuContainer, cartSummary, cartBadges, sumEl)
+    })
 
     // kitchen
     const bagdeEl = document.getElementById('kitchenstatuspill');

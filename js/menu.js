@@ -112,7 +112,7 @@ export function getCartSummary() {
   };
 }
 
-export function cartRender(cartListEl, cartCountEl) {
+export function cartRender(cartListEl, cartCountEl, sumEl) {
   const { items, totalCount, totalPrice } = getCartSummary();
 
   // Update badge
@@ -137,6 +137,29 @@ export function cartRender(cartListEl, cartCountEl) {
             </div>
         `;
 
+    sumEl.innerHTML = `<div class="order-summary-header" id="order-summary-header">
+                <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); font-family: var(--font-body);">
+                  Menu Yang Dipilih
+                </span>
+                <button type="button" id="clearOrderBtn">
+                  Hapus Semua
+                </button>
+
+                <ul class="order-summary-list">
+                  <li style="font-size: 0.9rem; color: var(--text-muted);">
+                    Belum ada menu yang dipilih. Kamu bisa memilih menu diatas atau tulis pesanan sendiri
+                  </li>
+                </ul>
+                </div>
+
+                <div class="order-summary-total">
+                  <span>Estimasi Total</span>
+                  <span class="orderSummaryTotal">
+                    Rp 0
+                  </span>
+                </div>
+                `;    
+
     return;
   }
 
@@ -151,20 +174,38 @@ export function cartRender(cartListEl, cartCountEl) {
                 Total: ${formatPrice(totalPrice)}
             </p>
 
-            <ul class="cart-items">
-                ${items
-                  .map(
-                    (item) => `
-                    <li>
-                        ${item.name} × ${item.qty}
-                        — ${formatPrice(item.subtotal)}
-                    </li>
-                `,
-                  )
-                  .join("")}
-            </ul>
         </div>
     `;
+    sumEl.innerHTML =`<div class="order-summary-header" id="order-summary-header">
+                <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); font-family: var(--font-body);">
+                  Menu Yang Dipilih
+                </span>
+                <button type="button" id="clearOrderBtn">
+                  Hapus Semua
+                </button>
+
+                <ul class="order-summary-list">
+                  ${items.map((item) => `
+                    <li class="order-summary-list">
+                    ${item.name} &times ${item.qty} - ${formatPrice(item.subtotal)}
+                    `
+                  ).join('')}
+                </ul>
+                </div>
+
+                <div class="order-summary-total">
+                  <span>Estimasi Total</span>
+                  <span class="orderSummaryTotal">
+                    ${formatPrice(totalPrice)}
+                  </span>
+                </div>`;  
+
+  // if (items.length === 0) {
+    
+  //   return;
+  // }
+
+
 }
 
 export function setCategory(category, containerEl) {
@@ -182,4 +223,10 @@ export function adjustQuantity(itemId, delta, containerEl) {
   }
   renderMenu(containerEl);
   getCartSummary();
+}
+
+export function deleteCart(containerEl,cartListEl, cartCountEl, sumEl ){
+  state.cart = {}
+  renderMenu(containerEl)
+  cartRender(cartListEl, cartCountEl, sumEl);
 }

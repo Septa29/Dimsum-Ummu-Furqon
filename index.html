@@ -213,7 +213,7 @@
               data-menu-filter
             ></div>
 
-            <div class="cart-count reveal">
+            <div class="cart-count">
               <div class="cart-count-text" data-cart-list>
                 <i class="fa-solid fa-bag-shopping"></i>
                 <div>
@@ -299,6 +299,100 @@
           <div class="location-holder">
             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.1517020579813!2d98.62833567497273!3d3.55248749642167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30312f86543803b5%3A0x18dd77b45828be25!2sJl.%20Setia%20Budi%2C%20Kota%20Medan%2C%20Sumatera%20Utara!5e0!3m2!1sid!2sid!4v1796124340349!5m2!1sid!2sid" width="500" height="700" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             <p>3.5683° N, 98.6225° E</p>
+          </div>
+        </div>
+      </section>
+      <section class="contact-section">
+        <div class="container contact-grid">
+          <div class="reveal">
+            <span class="eyebrow">&ndash; Order Langsung</span>
+            <h3>Pesan Untuk Pribadi atau Acara Keluarga</h3>
+            <p class="contact-desc">Whether you are ordering warm afternoon dimsum for home, frozen vacuum packs for your pantry, or bamboo gift hampers for family gatherings, our kitchen team responds within minutes.</p>
+            
+            <div class="contact-method">
+              <div class="contact-item">
+                <span class="contact-label">WhatsApp</span>
+                <a href="https://wa.me/081234567890" target="_blank" rel="noopener noreferrer" class="contact-method-value">
+                  081234567890
+                </a>
+              </div>
+              <div class="contact-item">
+                <span class="contact-label">Katering &amp; Acara Keluarga</span>
+                <a href="#" class="contact-method-value">
+                  example@gmail.com
+                </a>
+              </div>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">*Same-day delivery available across Medan via instant courier.
+
+            </p>
+          </div>
+          <div class="form-card">
+            <div class="order-summary-box" data-summary-list>
+              <div class="order-summary-header" id="order-summary-header" >
+                <span style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); font-family: var(--font-body);">
+                  Menu Yang Dipilih
+                </span>
+                <button type="button" id="clearOrderBtn">
+                  Hapus Semua
+                </button>
+
+                <ul class="order-summary-list">
+                  <li style="font-size: 0.9rem; color: var(--text-muted);">
+                    Belum ada menu yang dipilih. Kamu bisa memilih menu diatas atau tulis pesanan sendiri
+                  </li>
+                </ul>
+                </div>
+
+                <div class="order-summary-total">
+                  <span>Estimasi Total</span>
+                  <span class="orderSummaryTotal">
+                    Rp 0
+                  </span>
+                </div>
+            </div>
+            
+            <form class="orderForm" novalidate>
+              <div class="form-grid">
+                <div class="form-group" id="groupName">
+                  <label for="costumerName">Nama Anda *</label>
+                  <input type="text" id="costumerName" name="costumerName" placeholder="Bambang Sucipto" class="formControl" required>
+                  <span class="form-error">
+                    Silahkan masukkan nama anda
+                  </span>
+                </div>
+                <div class="form-group" id="groupPhone">
+                  <label for="costumerPhone">Nomor WhatsApp *</label>
+                  <input type="tel" id="costumerPhone" name="costumerPhone" placeholder="081234567890" class="formControl" required>
+                  <span class="form-error">
+                    Silahkan masukkan nomor WhatsApp yang valid
+                  </span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="deliveryType">Atur Pengambilan</label>
+                <select name="deliveryType" id="deliveryType" class="formControl">
+                  <option value="Pick up">Ambil Sendiri</option>
+                  <option value="Delivery">Gosend</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="customerNotes">Delivery Address or Special Notes</label>
+                <textarea id="customerNotes" name="customerNotes" rows="3" class="form-control" placeholder="Preferred delivery time, extra chili oil, or hamper greeting card message..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" id="sendWhatsappBtn" class="btn btn-primary">
+                  Pesan Via WhatsApp
+                </button>
+                <button type="submit" class="btn btn-secondary">
+                  Save &amp; Log Inquiry
+                </button>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="status"></div>
+            </form>
           </div>
         </div>
       </section>
