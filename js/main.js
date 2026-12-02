@@ -72,8 +72,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // kitchen
     const bagdeEl = document.getElementById('kitchenstatuspill');
     renderDayStatus()
+    renderKitchenStatus(bagdeEl)
     function intervalCall(badge){
-        setInterval(renderKitchenStatus, 1000)
+        setInterval(() => {
+            renderKitchenStatus(badge);
+        }, 30000)
     }
     intervalCall(bagdeEl)
     
