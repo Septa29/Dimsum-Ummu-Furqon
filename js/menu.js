@@ -199,13 +199,6 @@ export function cartRender(cartListEl, cartCountEl, sumEl) {
                     ${formatPrice(totalPrice)}
                   </span>
                 </div>`;  
-
-  // if (items.length === 0) {
-    
-  //   return;
-  // }
-
-
 }
 
 export function setCategory(category, containerEl) {
@@ -229,4 +222,42 @@ export function deleteCart(containerEl,cartListEl, cartCountEl, sumEl ){
   state.cart = {}
   renderMenu(containerEl)
   cartRender(cartListEl, cartCountEl, sumEl);
+}
+
+// whatsapp order build
+export function buildWhatsAppOrderUrl(phoneNumber, customer = {}) {
+  const selected = MENU_ITEMS.filter((item) => (state.cart[item.id] || 0) > 0);
+  const customerName = (customer.name || '').trim();
+  const customerNote = (customer.message || customer.notes || '').trim();
+
+  if (selected.length === 0) {
+    const greeting = customerName
+      ? `Halo Dimsum Ummu Furqon, saya ${customerName}. Saya ingin bertanya tentang menu.`
+      : 'Halo Dimsum Ummu Furqon, saya ingin bertanya tentang menu.';
+    const fullText = customerNote ? `${greeting}\nCatatan: ${customerNote}` : greeting;
+    return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(fullText)}`;
+  }
+
+  let total = 0;
+  const lines = selected.map((item) => {
+    const qty = state.cart[item.id];
+    const subtotal = item.price * qty;
+    total += subtotal;
+    return `- ${item.name} x${qty} (${formatPrice(subtotal)})`;
+  });
+
+  const messageLines = [
+    'Halo Dimsum Ummu Furqon, saya ingin memesan:',
+    ...lines,
+    `Total: ${formatPrice(total)}`,
+  ];
+
+  if (customerName) {
+    messageLines.push('', `Nama: ${customerName}`);
+  }
+  if (customerNote) {
+    messageLines.push(`Catatan: ${customerNote}`);
+  }
+
+  return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageLines.join('\n'))}`;
 }

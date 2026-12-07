@@ -34,6 +34,11 @@ a{
     display: none;
 }
 
+
+.side-bar.open{
+    transform: translateX(0);
+}
+
 body{
     padding: 0px;
     margin: 0px;
@@ -71,22 +76,24 @@ h1{
 }
 
 nav{
-    position: relative;
+    position: fixed;
+    left: 20px;
+    right: 20px;
     display: flex;
     margin: 0 auto;
     padding: 1.5rem;
     height: 76px;
     border-radius: 20px;
-    width: calc(100% - 30px);
-    justify-content: space-around;
+    /* width: calc(100% - 30px); */
+    justify-content: space-between;
     align-items: center;
-    background-color: var(--bg);
+    background-color: #EDE5D8;
+    /* box-shadow: 0px 1px 3px var(--text); */
 }
 
 nav .logo{
-    max-width: 50%;
+    max-width: 30%;
     max-height: 60px;
-
 }
 .logo img{
     width: 100%;
@@ -94,7 +101,7 @@ nav .logo{
 }
 
 nav .nav-link{
-    width: 40%;
+    width: 45%;
     padding: 1rem;
 }
 
@@ -103,6 +110,7 @@ nav .nav-link{
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: flex;
+    position: relative;
     margin: 0 auto;
     border-radius: 6px;
     width: 70%;
@@ -117,14 +125,19 @@ nav .nav-link{
 }
 
 .nav-link ul li:hover{
-    background-color: var(--bg);
+    background-color: var(--secondary);
 }
+
 
 .nav-link a{
     text-decoration: none;
     color: var(--text-color);
     font-size: 14px;
+    border-radius: 6px;
     
+}
+.nav-link a.active{
+    background-color: var(--secondary);
 }
 
 .cart-holder{
@@ -162,6 +175,14 @@ nav .nav-link{
 .order-btn{
     padding: 1rem 0;
     text-align: center;
+}
+
+.order-btn-side{
+    padding: 1rem 0;
+    text-align: center;
+    background-color: var(--primary);
+    width: 50%;
+    border-radius: 4px;
 }
 
 .order-btn a{

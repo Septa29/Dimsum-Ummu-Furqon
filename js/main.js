@@ -3,13 +3,26 @@ import {
     setCategory,
     adjustQuantity,
     cartRender,
-    deleteCart
+    deleteCart,
+    buildWhatsAppOrderUrl
 } from "./menu.js";
 
 import{
     renderKitchenStatus,
     renderDayStatus
 } from "./kitchen.js"
+
+import{
+    initContactForm
+} from "./form.js"
+
+import{
+    initSmartNavbar
+} from "./navbar.js"
+
+import{
+    initMobileNav
+} from "./mobileNav.js"
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -31,7 +44,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const sumEl = document.querySelector('[data-summary-list]');
 
-    const actBtn = document.getElementById('clearOrderBtn');
+
+    // whatsapp button
+    const waBtn = document.getElementById('sendWhatsappBtn')
+
+    // form
+    const formEl = document.getElementById('orderForm');
+    const feedbackEl = document.getElementById('formFeedback');
 
     // Initial cart render
     cartRender(cartSummary, cartBadges, sumEl);
@@ -92,6 +111,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 30000)
     }
     intervalCall(bagdeEl)
+
+    // order
     
 
+    waBtn.addEventListener('click', () =>{
+        formEl.requestSubmit();
+    })
+    initContactForm(formEl, feedbackEl);
+
+    initSmartNavbar()
+    initMobileNav()
 });
