@@ -71,7 +71,7 @@
         flex-direction: column;
         justify-content: space-between;
         /* background-color: black; */
-        width: 30px;
+        width: 20px;
         height: 20px;
         flex-shrink: 0;
         align-self: center;
@@ -83,6 +83,7 @@
         content: "";
         border-radius: 4px;
     }
+
 
     /* hero */
     .hero-grid{
@@ -145,12 +146,31 @@
         font-size: 0.85rem;
     }
     .location-holder iframe{
-        height: 500px;
+        height: 370px;
     }
     .side-bar{
         width: 100%;
     }
     .form-card{
-        padding: 2rem;
+        padding: 1rem;
+    }
+    .form-grid{
+        grid-template-columns: 1fr;
+    }
+    .form-actions button{
+        width: 100%;
+        margin: 0 auto;
+    }
+    .footer-container{
+        flex-direction: column;
+    }
+    .footer-head, .footer-link{
+        width: 100%;
+        margin: 0 0 20px 0;
+    }
+    .footer-link{
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
     }
 }

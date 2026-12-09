@@ -86,14 +86,15 @@
     background-color: var(--surface);
     overflow: hidden;
 }
-.hero-image-container:hover img{
-    transform: scale(1.1);
-}
 .hero-image-container img{
     width: 100%;
     height: 100%;
     border-radius: 4px;
     transition: all 0.5s ease;
+    overflow: hidden;
+}
+.hero-image-container img:hover{
+    transform: scale(1.1);
 }
 
 /* About */
@@ -141,10 +142,8 @@
     width: auto;
 }
 .card-list{
-    display: block;
     position: relative;
     display: flex;
-    justify-content: space-between;
     width: 33vw;
     height: 100%;
     gap: 30px;
@@ -238,10 +237,12 @@
 }
 .menu-card img{
     width: 100%;
-    height: 10rem;
+    height: 15rem;
     object-fit: cover;
     margin-bottom: 0.5rem;
     border-radius: 4px;
+    object-fit: cover;
+    object-position: center;
 }
 .menu-card h3{
     font-family: var(--font-heading);
@@ -298,6 +299,7 @@
 }
 .cart-count-text{
     display: flex;
+    width: 60%;
 }
 .cart-count-text i{
     flex-shrink: 0;
@@ -371,6 +373,7 @@
     border-radius: 100%;
     /* background-color: green; */
     display: block;
+    flex-shrink: 0;
 }
 .status-dot.isClosed{
     background-color: red;
@@ -657,4 +660,59 @@
 .btn-secondary{
     background-color: var(--secondary);
     color: var(--surface);
+}
+
+/* footer */
+
+footer{
+
+    background-color: var(--secondary);
+    padding-bottom: 2rem;
+}
+.footer-container{
+    padding-block: 3rem 3rem;
+    display: flex;
+    justify-content: space-between;
+}
+.footer-head{
+    display: flex;
+    justify-content: center;
+    width: 50%;
+    align-items: center;
+    gap: 5px;
+}
+.footer-head h3{
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--text);
+}
+.footer-head p{
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--text);
+}
+.img-footer{
+    width: 60px;
+    height: 60px;
+}
+.img-footer img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+}
+.footer-link{
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    width: 50%;
+    align-items: center;
+}
+.footer-link a{
+    color: var(--text);
 }
