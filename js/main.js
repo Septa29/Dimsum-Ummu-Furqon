@@ -24,6 +24,10 @@ import{
     initMobileNav
 } from "./mobileNav.js"
 
+import{
+    addAnimation
+} from "./animation.js"
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // Menu
@@ -122,4 +126,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initSmartNavbar()
     initMobileNav()
+    addAnimation()
 });
