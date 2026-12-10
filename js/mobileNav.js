@@ -50,6 +50,15 @@ export function initMobileNav(option = {}){
         }
     }
 
+    document.addEventListener('click', (event) => {
+        const isClickInside = sideMenu.contains(event.target);
+        const isClickOntoggle = openbtn.contains(event.target)
+
+        if(!isClickInside && !isClickOntoggle){
+            sideMenu.classList.remove('open')
+        }
+    })
+
     window.addEventListener('scroll', onScroll, {passive:true})
 
 

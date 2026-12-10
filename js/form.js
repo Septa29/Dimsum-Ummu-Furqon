@@ -1,6 +1,6 @@
 import { buildWhatsAppOrderUrl } from "./menu.js";
 
-const WA_PHONE_NUMBER = '62895605576557';
+const WA_PHONE_NUMBER = '6281537657741';
 
 function validateFields({ name, message }) {
   const errors = {};

@@ -196,7 +196,7 @@ nav .nav-link{
 .side-bar.open .order-btn-side{
     opacity: 1;
     transform: none;
-    animation-delay: 1.10s;
+    transition-delay: .70s;
 }
 
 .order-btn a{
